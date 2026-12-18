@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120d27">
+  <meta name="description" content="Una carta interactiva para Valeria: algo que debí hacer desde el primer día.">
+  <title>Algo que debí hacer desde el primer día</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="heart-field" id="heart-field"></div>
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="orb orb-three"></span>
+    <span class="sparkle sparkle-one">✦</span>
+    <span class="sparkle sparkle-two">✦</span>
+    <span class="sparkle sparkle-three">✧</span>
+  </div>
+
+  <div class="cover" id="cover" aria-labelledby="cover-title">
+    <div class="cover-card">
+      <div class="cover-art" aria-hidden="true">
+        <span class="cover-ring ring-one"></span>
+        <span class="cover-ring ring-two"></span>
+        <span class="cover-heart">♡</span>
+        <span class="cover-caption">177 días · una historia · tú y yo</span>
+      </div>
+      <div class="cover-copy">
+        <p class="eyebrow">Una carta que debí decirte en persona</p>
+        <h1 id="cover-title">Algo que debí hacer<br><em>desde el primer día</em></h1>
+        <p class="cover-intro">Para Valeria, con todas las palabras que me guardé y todo el amor que sí quiero decirte.</p>
+        <button class="button button-primary button-large" id="open-letter" type="button">Abrir nuestra carta <span aria-hidden="true">↗</span></button>
+        <p class="cover-note">Lee despacio · sube el volumen cuando quieras</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="app" id="app" hidden>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Volver al inicio" id="brand-link">
+        <span class="brand-mark">♡</span>
+        <span><strong>algo que debí hacer</strong><small>desde el primer día</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="step-count" id="step-count">01 / 10</span>
+        <button class="icon-button" id="open-index" type="button" aria-label="Abrir índice" title="Índice">☰</button>
+        <button class="icon-button" id="toggle-theme" type="button" aria-label="Cambiar ambiente de color" title="Cambiar ambiente">◐</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="side-panel" aria-label="Ruta de la carta">
+        <div class="days-card">
+          <span class="mini-label">Nuestro contador</span>
+          <strong>177</strong>
+          <span>días eligiéndonos</span>
+          <div class="days-orbit" aria-hidden="true"><span>♡</span></div>
+        </div>
+        <div class="route-heading"><span>La ruta</span><span id="progress-label">10%</span></div>
+        <nav class="route-list" id="route-list" aria-label="Capítulos"></nav>
+        <p class="side-whisper">No hay prisa. Esta historia se lee con el corazón.</p>
+      </aside>
+
+      <section class="story-area" aria-live="polite">
+        <div class="story-topline">
+          <span id="chapter-kicker">Carta 01 · presentación</span>
+          <span class="topline-line"></span>
+          <span id="chapter-tag">para ti</span>
+        </div>
+        <article class="story-card" id="story-card">
+          <div class="story-content" id="story-content"></div>
+        </article>
+        <div class="story-navigation">
+          <button class="button button-ghost" id="back-button" type="button">← <span>Anterior</span></button>
+          <div class="progress-dots" id="progress-dots" aria-label="Progreso de la carta"></div>
+          <button class="button button-primary" id="next-button" type="button"><span>Continuar</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="music-player is-collapsed" id="music-player" aria-label="Reproductor de música">
+      <div class="music-collapsed" id="music-collapsed">
+        <button class="music-summary" id="expand-music" type="button" aria-expanded="false" aria-controls="music-expanded">
+          <span class="music-disc" id="music-disc" aria-hidden="true">♫</span>
+          <span class="music-summary-copy"><span class="mini-label">Banda sonora</span><strong id="track-name">BTS · Boy With Luv</strong></span>
+        </button>
+        <button class="player-button player-main mini-play" id="mini-play" type="button" aria-label="Reproducir música">▶</button>
+        <span class="mini-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="music-expanded" id="music-expanded" hidden>
+        <div class="music-player-head"><div><span class="mini-label">Reproduciendo para ustedes</span><strong id="expanded-track-name">BTS · Boy With Luv</strong></div><button class="icon-button music-collapse" id="collapse-music" type="button" aria-label="Ocultar reproductor">⌄</button></div>
+        <div class="music-progress" id="music-progress" role="slider" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span id="music-progress-fill"></span></div>
+        <div class="music-times"><span id="music-current-time">0:00</span><span id="music-duration">0:00</span></div>
+        <div class="music-controls">
+          <button class="player-button" id="prev-track" type="button" aria-label="Canción anterior">↶</button>
+          <button class="player-button player-main" id="play-button" type="button" aria-label="Reproducir música">▶</button>
+          <button class="player-button" id="next-track" type="button" aria-label="Siguiente canción">↷</button>
+        </div>
+        <label class="track-picker"><span class="sr-only">Elegir canción</span><select id="track-picker"></select></label>
+      </div>
+      <audio id="audio" preload="metadata"></audio>
+    </aside>
+  </div>
+
+  <div class="index-drawer" id="index-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header"><div><span class="mini-label">Índice privado</span><h2 id="drawer-title">Nuestra ruta</h2></div><button class="icon-button" id="close-index" type="button" aria-label="Cerrar índice">×</button></div>
+      <div class="drawer-list" id="drawer-list"></div>
+      <p class="drawer-footer">Hecho con morado, rosa, azul y un poquito de nervios.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
+
