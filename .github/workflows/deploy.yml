@@ -39,6 +39,11 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
+      - name: Include romantic declaration project
+        run: |
+          mkdir -p "dist/algo que debi hacer desde el primer dia"
+          cp -R "algo que debi hacer desde el primer dia"/. "dist/algo que debi hacer desde el primer dia"/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
